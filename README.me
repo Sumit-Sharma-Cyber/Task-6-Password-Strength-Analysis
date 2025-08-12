@@ -1,0 +1,161 @@
+# Password Strength Evaluation Report
+
+*Author:- Sumit Sharma  
+*Project / Task:- Task 6 — Create a Strong Password and Evaluate Its Strength  
+*Tool used (source of screenshots):* Online Password Strength Checker (tool output captured via screenshots)
+*Date:-12 August 2025
+
+---
+
+## Objective
+Evaluate multiple example passwords using an online password strength checker, record the tool’s feedback, explain why each password scored as it did, and draw best practices and lessons from the evaluation.
+
+---
+
+## How the test was performed
+1. Open the online password strength checker.  
+2. Enter each password into the tool.  
+3. Record the tool’s output (score, complexity rating, minimum-requirements text).  
+4. Capture a screenshot of the tool output for evidence.  
+5. Analyze each password and provide recommendations.
+
+---
+
+## Minimum Requirements (displayed in the tool)
+- *Minimum 8 characters in length*  
+- *Contains 3/4 of the following items:*  
+  - Uppercase letters  
+  - Lowercase letters  
+  - Numbers  
+  - Symbols
+
+---
+
+## Password Evaluations (chronological order)
+
+> *Note:* For each password below I first reproduce the tool output (as shown in the screenshot) and then provide my  feedback and recommendations.
+
+---
+
+### 1) Password: AbCd#
+*Tool output (from screenshot):*
+- *Password:* AbCd#  
+- *Score:* 32%  
+- *Complexity:* Weak  
+- *Minimum Requirements shown by tool:* Minimum 8 characters in length; Contains 3/4 of the following items: Uppercase Letters, Lowercase Letters, Numbers, Symbols.
+
+*Explanation & feedback:*
+- *Why tool scored it low:* The password contains uppercase and lowercase letters and a symbol, but it is only *5 characters long*, so it fails the tool’s primary length requirement. Short length severely limits total possible combinations, making brute-force attacks much easier.
+- *Weaknesses:* too short; uses simple alternating capitals (pattern); lacks numbers; predictable structure.
+- *Recommendation:* Increase length to at least *12 characters*, include at least one number, and avoid simple alternating or sequential patterns. Example improvement approach: transform into a passphrase or add random characters (e.g., AbCd#7fG!mT or a meaningful-but-random passphrase).
+
+---
+
+### 2) Password: Xs&l@pO
+*Tool output (from screenshot):*
+- *Password:* Xs&l@pO  
+- *Score:* 62%  
+- *Complexity:* Strong  
+- *Minimum Requirements shown by tool:* Minimum 8 characters in length; Contains 3/4 of the following items: Uppercase Letters, Lowercase Letters, Numbers, Symbols.
+
+*Explanation & feedback:*
+- *Why tool scored it moderate/strong:* This password meets character-type diversity (uppercase and lowercase plus symbols). It is *8 characters long* (just at the typical minimum), which is better than the first password.
+- *Remaining weaknesses:* length is still relatively short for modern standards, and the sequence might be partially memorable (which can be exploited in targeted attacks). It also lacks digits (if the tool required 3 of 4 items, it relies on symbol+upper+lower).
+- *Recommendation:* Increase length to *12+ characters* and add digits or additional symbols; make the character positions less patterned (e.g., X9s&l@pO7R! or use a random multi-word passphrase with punctuation).
+
+---
+
+### 3) Password: Serthy73@*OP
+*Tool output (from screenshot):*
+- *Password:* Serthy73@*OP  
+- *Score:* 100%  
+- *Complexity:* Very Strong  
+- *Minimum Requirements shown by tool:* Minimum 8 characters in length; Contains 3/4 of the following items: Uppercase Letters, Lowercase Letters, Numbers, Symbols.
+
+*Explanation & feedback:*
+- *Why tool scored it full:* This password is long enough (12+ characters), contains uppercase and lowercase letters, includes numbers, and uses multiple symbols. It satisfies all of the tool’s checks and adds length and complexity that drastically increase entropy.
+- *Strengths:* Length + mixed character sets + multiple symbols + digits = high entropy. Hard to brute-force and resistant to dictionary/hybrid attacks.
+- *Recommendation:* Keep as a unique password for one account only. Store in a password manager (do not reuse). If the password includes any personal or easily guessable words (e.g., derived from a known name), consider switching to a random passphrase for the absolute best practice.
+
+---
+
+## Results summary table (quick view)
+
+| # | Password (from screenshot) | Tool Score | Tool Complexity | Primary tool feedback (verbatim summary) | My quick verdict |
+|---|----------------------------|------------:|----------------:|-------------------------------------------|------------------|
+| 1 | AbCd#                    | 32%        | Weak            | Too short; fails min length; missing types | Weak — increase length & add digits |
+| 2 | Xs&l@pO                  | 62%        | Strong          | Meets character types but minimal length  | Moderate — add length & digits |
+| 3 | Serthy73@*OP             | 100%       | Very Strong     | Meets/exceeds length & all character types | Very Strong — store safely & do not reuse |
+
+---
+
+## Best practices for creating and storing passwords
+- Use *at least 12–16 characters* for regular accounts; *16+* for highly sensitive accounts.  
+- Include *uppercase + lowercase + numbers + symbols*.  
+- Prefer *random passphrases* (3–4 unrelated words plus punctuation) or a *secure random password* from a password manager.  
+- *Never reuse* the same password across multiple sites.  
+- Use a *trusted password manager* to generate and store passwords (e.g., Bitwarden, 1Password, LastPass).  
+- Enable *Multi-Factor Authentication (MFA)* / Two-Factor Authentication (2FA) wherever possible.  
+- Avoid personal information, dictionary words, common patterns, and sequential characters.
+
+---
+
+## Tips learned from this evaluation
+- *Length matters as much as variety.* A short password with mixed characters can still be weaker than a long passphrase.  
+- *Diversity of character types raises entropy* but is not a replacement for sufficient length.  
+- *Multiple symbols and digits help* but randomness (no predictable structure) is crucial.  
+- *Screenshots of tool outputs* make the testing report more credible — include them in your submission.  
+- *Use a password manager* to safely store complex passwords you cannot memorize.
+
+---
+
+## Research: Common password attacks (brief)
+- *Brute-force attack:* Attacker tries every possible character combination. Time to success rises exponentially with length & character set.  
+- *Dictionary attack:* Attacker uses lists of common words, password leaks, and variations to quickly test likely passwords.  
+- *Hybrid attack:* Combines dictionary words with appended numbers/symbols (e.g., word123!).  
+- *Credential stuffing:* Reusing leaked username/password pairs on multiple sites.  
+- *Phishing & Social engineering:* Tricking users into revealing credentials.  
+- *Keyloggers / Malware:* Record user keystrokes to steal typed passwords.
+
+---
+
+## How password complexity affects security (summary)
+- *Entropy* (unpredictability) increases with both *length* and *character-set size*.  
+- Doubling the length typically increases the search space exponentially, making brute-force impractical.  
+- Including more character types (uppercase, lowercase, digits, symbols) multiplies the number of possible combinations per character.  
+- Predictable patterns and dictionary words dramatically reduce effective entropy, even if a password contains symbols or numbers.
+
+---
+
+## Interview Questions & Answers (full set of 8)
+
+*1. What makes a password strong?*  
+A strong password is long (preferably 12+ characters), random or unpredictable, and includes a mix of uppercase letters, lowercase letters, numbers, and symbols. It avoids dictionary words, personal data, and predictable patterns, and is unique per account.
+
+*2. What are common password attacks?*  
+Common attacks include brute-force attacks, dictionary attacks, hybrid attacks (dictionary + variations), credential stuffing (using leaked credential lists), phishing, and malware/keyloggers.
+
+*3. Why is password length important?*  
+Length exponentially increases the number of possible combinations an attacker must try in a brute-force attack. Longer passwords dramatically increase the time required to crack them.
+
+*4. What is a dictionary attack?*  
+A dictionary attack uses lists of common words, phrases, and previously leaked passwords to try likely candidates quickly, often supplemented by common character substitutions and appended numbers/symbols.
+
+*5. What is multi-factor authentication (MFA)?*  
+MFA requires more than one method of verification (e.g., password + OTP via SMS or authenticator app, or password + hardware token), significantly reducing the risk of account compromise even if a password is stolen.
+
+*6. How do password managers help?*  
+Password managers generate and store complex, unique passwords for each site, securely encrypted behind a master password. They reduce reuse and help manage many strong passwords without memorization.
+
+*7. What are passphrases?*  
+Passphrases are sequences of words (sometimes with punctuation and digits) that are long and more memorable than random char strings. A random multi-word passphrase (e.g., paper-lamp7-olive*river) can be both strong and usable.
+
+*8. What are common mistakes in password creation?*  
+Common mistakes include short passwords, reuse across services, using personal information (names/dates), predictable patterns (sequences, repeated characters), and storing passwords insecurely (plaintext notes).
+
+---
+
+## Conclusion
+From the screenshot evidence, the evaluation shows a clear progression: short and patterned passwords are weak, meeting minimal character type rules helps, and combining *length + randomness + variety* yields the strongest results. For real accounts, use a password manager, unique passwords per site, and enable MFA for best protection.
+
+------------------------------------------------------------------------------------------------------------------------------------------------------------
